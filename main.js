@@ -73,15 +73,16 @@ gsap.set(['.site-header', '.eyebrow-line', '.eyebrow-text', '.headline-word', '.
   opacity: 0,
 });
 
+const loaderObj = { n: 0 };
 const loaderTl = gsap.timeline();
 
-loaderTl.to({ n: 0 }, {
+loaderTl.to(loaderObj, {
   n: 100,
   duration: 1.5,
   ease: 'power2.inOut',
   onUpdate() {
     const el = document.getElementById('loader-num');
-    if (el) el.textContent = Math.round(this.targets()[0].n);
+    if (el) el.textContent = Math.round(loaderObj.n);
   },
 });
 
