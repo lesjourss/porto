@@ -721,15 +721,15 @@ img, svg { display: block; max-width: 100%; }
 
 .contact-detail-link {
   font-size: 0.9rem;
-  color: var(--fg-muted);
+  color: var(--fg);
   transition: color 0.25s ease;
 }
-.contact-detail-link:hover { color: var(--fg); }
+.contact-detail-link:hover { color: var(--accent); }
 
 .contact-location {
   font-size: 0.8rem;
   letter-spacing: 0.06em;
-  color: var(--fg-dim);
+  color: var(--fg);
 }
 
 .contact-socials {
@@ -741,7 +741,7 @@ img, svg { display: block; max-width: 100%; }
   font-size: 0.78rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--fg-muted);
+  color: var(--fg);
   position: relative;
   transition: color 0.25s ease;
 }
