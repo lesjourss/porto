@@ -9,6 +9,7 @@
  * 5. Capabilities → staggered list slide
  * 6. Contact → scrub-reveal headline
  * 7. Custom cursor + Lenis smooth scroll
+ * 8. Moments → masonry image reveal with clip-path & stagger
  */
 
 import { gsap } from 'gsap';
@@ -356,3 +357,79 @@ gsap.to('.hero-eyebrow', {
     scrub: 1,
   },
 });
+
+/* ──────────────────────────────────────────────
+   8. MOMENTS MASONRY GALLERY
+────────────────────────────────────────────── */
+(function initMoments() {
+  const section = document.getElementById('moments-section');
+  if (!section) return;
+
+  // Header text reveal
+  const momTitle = section.querySelector('.moments-title');
+  if (momTitle) {
+    gsap.from(momTitle.children, {
+      y: 60,
+      opacity: 0,
+      stagger: 0.12,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: {
+        trigger: momTitle,
+        start: 'top 85%',
+      },
+    });
+  }
+
+  const momSub = section.querySelector('.moments-sub');
+  if (momSub) {
+    gsap.from(momSub, {
+      y: 20,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      scrollTrigger: {
+        trigger: momSub,
+        start: 'top 88%',
+      },
+    });
+  }
+
+  // Each column enters with staggered delay
+  const cols = section.querySelectorAll('.moments-col');
+  cols.forEach((col, colIdx) => {
+    const items = col.querySelectorAll('.m-item');
+
+    items.forEach((item, itemIdx) => {
+      const overlay = item.querySelector('.m-overlay');
+      const img = item.querySelector('.m-img');
+
+      // Set initial states
+      gsap.set(overlay, { scaleY: 1, transformOrigin: 'top' });
+      gsap.set(img, { scale: 1.12 });
+
+      // Timeline: overlay wipes up, image scales to normal
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: item,
+          start: 'top 88%',
+        },
+        delay: colIdx * 0.15 + itemIdx * 0.08,
+      });
+
+      tl.to(overlay, {
+        scaleY: 0,
+        duration: 0.9,
+        ease: 'power4.inOut',
+      }).to(
+        img,
+        {
+          scale: 1.05,
+          duration: 0.9,
+          ease: 'power4.out',
+        },
+        '<'
+      );
+    });
+  });
+})();

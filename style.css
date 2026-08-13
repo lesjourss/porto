@@ -754,6 +754,99 @@ img, svg { display: block; max-width: 100%; }
 .social-item:hover { color: var(--fg); }
 .social-item:hover::after { width: 100%; }
 
+/* ─── Moments Gallery ─── */
+.moments-section {
+  padding: 8rem 2.5rem;
+  overflow: hidden;
+}
+
+.moments-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.moments-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 5rem;
+}
+
+.moments-title {
+  font-size: clamp(2.5rem, 6vw, 5rem);
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  display: flex;
+  flex-direction: column;
+}
+
+.moments-sub {
+  font-size: 0.9rem;
+  color: var(--fg-muted);
+  max-width: 38ch;
+  line-height: 1.6;
+  margin-top: 0.5rem;
+}
+
+/* Masonry grid — 3 equal columns */
+.moments-masonry {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+
+.moments-col {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Col 2 offset for masonry feel */
+#mcol-2 {
+  margin-top: 4rem;
+}
+
+/* Each image item */
+.m-item {
+  overflow: hidden;
+  position: relative;
+  /* GSAP initial state — set by JS */
+}
+
+.m-img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2px;
+  cursor: crosshair;
+}
+
+.m-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: grayscale(1) brightness(0.75);
+  transform: scale(1.05);
+  transition:
+    filter 0.7s var(--ease-out-expo),
+    transform 0.7s var(--ease-out-expo);
+  will-change: transform, filter;
+}
+
+.m-img-wrap:hover .m-img {
+  filter: grayscale(0) brightness(1);
+  transform: scale(1.0);
+}
+
+.m-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--accent);
+  transform-origin: bottom;
+  /* GSAP clip reveal — overlay slides up to reveal image */
+}
+
 /* ─── Footer ─── */
 .site-footer {
   padding: 1.5rem 2.5rem;
@@ -784,6 +877,8 @@ img, svg { display: block; max-width: 100%; }
   .about-section { padding: 5rem 1.5rem; }
   .contact-section { padding: 5rem 1.5rem; }
   .about-stats { gap: 2rem; }
+  .moments-masonry { grid-template-columns: repeat(2, 1fr); }
+  .moments-section { padding: 5rem 1.5rem; }
 }
 
 @media (max-width: 600px) {
@@ -791,4 +886,6 @@ img, svg { display: block; max-width: 100%; }
   .hero-headline { font-size: clamp(3rem, 15vw, 5rem); }
   .hero-meta { flex-direction: column; align-items: flex-start; }
   .contact-headline { font-size: clamp(3rem, 15vw, 6rem); }
+  .moments-masonry { grid-template-columns: 1fr; }
+  #mcol-2 { margin-top: 0; }
 }
