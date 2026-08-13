@@ -144,25 +144,21 @@ function initAnimations() {
     { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', delay: 0.3 }
   );
 
-  /* ── 4c. GSAP VERTICAL 3D CARD STACK ── */
-  const cards = gsap.utils.toArray('.p-card');
-  cards.forEach((card, index) => {
-    // Only apply scale-down to cards that are covered by subsequent cards
-    if (index < cards.length - 1) {
-      const nextCard = cards[index + 1];
-
-      gsap.to(card, {
-        scale: 0.92,
-        opacity: 0.4,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: nextCard,
-          start: 'top 85%',
-          end: 'top 120px',
-          scrub: true,
-        },
-      });
-    }
+  /* ── 4c. WORK GRID REVEAL ── */
+  const pwCards = gsap.utils.toArray('.pw-card');
+  pwCards.forEach((card, i) => {
+    gsap.from(card, {
+      y: 50,
+      opacity: 0,
+      duration: 0.9,
+      ease: 'power3.out',
+      delay: i * 0.1,
+      scrollTrigger: {
+        trigger: card,
+        start: 'top 88%',
+        toggleActions: 'play none none none',
+      },
+    });
   });
 
   /* ── 4d. ABOUT TEXT REVEAL ── */
