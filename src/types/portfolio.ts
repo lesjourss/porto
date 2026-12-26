@@ -23,14 +23,6 @@ export interface Stat {
   label: string;
 }
 
-export interface MomentItem {
-  id: string;
-  image: string;
-  width: number;
-  height: number;
-  alt: string;
-}
-
 export interface SocialLink {
   id: string;
   name: string;

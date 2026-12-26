@@ -12,7 +12,6 @@ import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { WorkSection } from './components/WorkSection';
 import { Marquee } from './components/Marquee';
-import { Moments } from './components/Moments';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 
@@ -103,20 +102,59 @@ export const App: React.FC = () => {
         { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', delay: 0.3 }
       );
 
-      /* Work Grid Reveal */
+      /* Work Stacked Cards */
       const pwCards = gsap.utils.toArray<HTMLElement>('.pw-card');
-      pwCards.forEach((card, i) => {
-        gsap.from(card, {
-          y: 50,
-          opacity: 0,
-          duration: 0.9,
-          ease: 'power3.out',
-          delay: i * 0.1,
-          scrollTrigger: {
-            trigger: card,
-            start: 'top 88%',
-            toggleActions: 'play none none none',
-          },
+      const mm = gsap.matchMedia();
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        pwCards.forEach((card, i) => {
+          const inner = card.querySelector<HTMLElement>('.pw-card-link');
+          const dimOverlay = card.querySelector<HTMLElement>('.pw-card-dim');
+          const nextCard = pwCards[i + 1];
+
+          if (inner) {
+            gsap.from(inner, {
+              y: 36,
+              opacity: 0,
+              duration: 0.85,
+              ease: 'power3.out',
+              scrollTrigger: {
+                trigger: card,
+                start: 'top 90%',
+                toggleActions: 'play none none none',
+              },
+            });
+          }
+
+          if (nextCard) {
+            const targetScale = 0.92 + i * 0.015;
+            const stickyTop = 88 + (i + 1) * 18;
+
+            gsap.to(card, {
+              scale: targetScale,
+              y: -10,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: nextCard,
+                start: 'top 85%',
+                end: `top ${stickyTop}px`,
+                scrub: 0.6,
+              },
+            });
+
+            if (dimOverlay) {
+              gsap.to(dimOverlay, {
+                opacity: 0.55,
+                ease: 'none',
+                scrollTrigger: {
+                  trigger: nextCard,
+                  start: 'top 85%',
+                  end: `top ${stickyTop}px`,
+                  scrub: 0.6,
+                },
+              });
+            }
+          }
         });
       });
 
@@ -270,72 +308,6 @@ export const App: React.FC = () => {
         },
       });
 
-      /* Moments Masonry Gallery */
-      const momTitle = document.querySelector('.moments-title');
-      if (momTitle && momTitle.children.length > 0) {
-        gsap.from(momTitle.children, {
-          y: 60,
-          opacity: 0,
-          stagger: 0.12,
-          duration: 1,
-          ease: 'power3.out',
-          scrollTrigger: {
-            trigger: momTitle,
-            start: 'top 85%',
-          },
-        });
-      }
-
-      const momSub = document.querySelector('.moments-sub');
-      if (momSub) {
-        gsap.from(momSub, {
-          y: 20,
-          opacity: 0,
-          duration: 0.8,
-          ease: 'power2.out',
-          scrollTrigger: {
-            trigger: momSub,
-            start: 'top 88%',
-          },
-        });
-      }
-
-      const cols = document.querySelectorAll('.moments-col');
-      cols.forEach((col, colIdx) => {
-        const items = col.querySelectorAll('.m-item');
-        items.forEach((item, itemIdx) => {
-          const overlay = item.querySelector('.m-overlay');
-          const img = item.querySelector('.m-img');
-
-          if (overlay && img) {
-            gsap.set(overlay, { scaleY: 1, transformOrigin: 'top' });
-            gsap.set(img, { scale: 1.12 });
-
-            const tl = gsap.timeline({
-              scrollTrigger: {
-                trigger: item,
-                start: 'top 88%',
-              },
-              delay: colIdx * 0.15 + itemIdx * 0.08,
-            });
-
-            tl.to(overlay, {
-              scaleY: 0,
-              duration: 0.9,
-              ease: 'power4.inOut',
-            }).to(
-              img,
-              {
-                scale: 1.05,
-                duration: 0.9,
-                ease: 'power4.out',
-              },
-              '<'
-            );
-          }
-        });
-      });
-
       /* Footer */
       gsap.from('.site-footer', {
         opacity: 0,
@@ -364,7 +336,6 @@ export const App: React.FC = () => {
         <About />
         <WorkSection />
         <Marquee />
-        <Moments />
         <Contact />
       </main>
       <Footer />

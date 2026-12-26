@@ -1,4 +1,4 @@
-import { Project, Capability, Stat, MomentItem, SocialLink } from '../types/portfolio';
+import { Project, Capability, Stat, SocialLink } from '../types/portfolio';
 
 export const PROJECTS: Project[] = [
   {
@@ -90,24 +90,6 @@ export const MARQUEE_TECH = [
   'Supabase',
   'WebGL',
   'Figma',
-];
-
-export const MOMENT_COLUMNS: MomentItem[][] = [
-  [
-    { id: 'mi-1', image: 'https://picsum.photos/seed/mk1/600/800', width: 600, height: 800, alt: 'Moment 1' },
-    { id: 'mi-2', image: 'https://picsum.photos/seed/mk2/600/500', width: 600, height: 500, alt: 'Moment 2' },
-    { id: 'mi-3', image: 'https://picsum.photos/seed/mk3/600/700', width: 600, height: 700, alt: 'Moment 3' },
-  ],
-  [
-    { id: 'mi-4', image: 'https://picsum.photos/seed/mk4/600/500', width: 600, height: 500, alt: 'Moment 4' },
-    { id: 'mi-5', image: 'https://picsum.photos/seed/mk5/600/750', width: 600, height: 750, alt: 'Moment 5' },
-    { id: 'mi-6', image: 'https://picsum.photos/seed/mk6/600/500', width: 600, height: 500, alt: 'Moment 6' },
-  ],
-  [
-    { id: 'mi-7', image: 'https://picsum.photos/seed/mk7/600/650', width: 600, height: 650, alt: 'Moment 7' },
-    { id: 'mi-8', image: 'https://picsum.photos/seed/mk8/600/800', width: 600, height: 800, alt: 'Moment 8' },
-    { id: 'mi-9', image: 'https://picsum.photos/seed/mk9/600/500', width: 600, height: 500, alt: 'Moment 9' },
-  ],
 ];
 
 export const SOCIALS: SocialLink[] = [

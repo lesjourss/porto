@@ -70,16 +70,6 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick }) => {
           </li>
           <li>
             <a
-              href="#moments-section"
-              className="nav-link"
-              id="nl-moments"
-              onClick={(e) => onNavClick(e, '#moments-section')}
-            >
-              Moments
-            </a>
-          </li>
-          <li>
-            <a
               href="#contact-section"
               className="nav-link"
               id="nl-contact"

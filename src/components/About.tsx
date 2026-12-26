@@ -13,17 +13,17 @@ export const About: React.FC = () => {
         </div>
         <div className="about-right">
           <h2 className="about-title" id="about-title">
-            I'm a frontend developer obsessed with the craft of building products that genuinely delight.
+            I&apos;m an Informatics Engineering student focused on learning and exploring.
           </h2>
           <div className="about-body">
             <p>
-              With 3+ years of professional experience, I've shipped production code for startups, agencies, and solo
-              clients across Southeast Asia and beyond. My work sits at the crossroads of clean engineering and
-              intentional design.
+              As an undergraduate Informatics Engineering student, I&apos;m constantly learning how to turn ideas into
+              clean, responsive, and engaging web experiences. Through coursework, personal projects, and freelance
+              work, I&apos;m building a solid foundation in modern frontend development and UI design.
             </p>
             <p>
-              When I'm not pushing pixels or optimizing render cycles, you'll find me studying type systems,
-              deconstructing award-winning interfaces, or brewing coffee.
+              Outside of studying, I spend my time experimenting with new frameworks, refining my code, and
+              deconstructing well-crafted interfaces to understand what makes them feel great.
             </p>
           </div>
           <div className="about-stats">

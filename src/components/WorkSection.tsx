@@ -14,9 +14,9 @@ export const WorkSection: React.FC = () => {
           </h2>
         </div>
 
-        <div className="work-grid" id="work-grid">
-          {PROJECTS.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        <div className="work-stack" id="work-grid">
+          {PROJECTS.map((project, index) => (
+            <ProjectCard key={project.id} project={project} index={index} />
           ))}
         </div>
       </div>
