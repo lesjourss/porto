@@ -43,10 +43,6 @@ export const Header: React.FC<HeaderProps> = ({ onNavClick }) => {
         <a href="#" className="nav-logo" aria-label="Dhika Fauzan — Home">
           Dhika Fauzan<span className="accent">.</span>
         </a>
-        <div className="nav-center" aria-hidden="true">
-          <span className="nav-status-dot"></span>
-          <span className="nav-status-text">Available for work</span>
-        </div>
         <ul className="nav-links" role="list">
           <li>
             <a

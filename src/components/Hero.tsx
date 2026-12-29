@@ -8,10 +8,6 @@ export const Hero: React.FC<HeroProps> = ({ onCtaClick }) => {
   return (
     <section className="hero" id="hero-section" aria-labelledby="hero-headline">
       <div className="hero-inner">
-        <div className="hero-eyebrow">
-          <span className="eyebrow-line" aria-hidden="true"></span>
-          <span className="eyebrow-text">Frontend Developer &amp; Creative Technologist</span>
-        </div>
         <h1 className="hero-headline" id="hero-headline" aria-label="Crafting digital experiences">
           <span className="headline-row" aria-hidden="true">
             <span className="headline-word">Crafting</span>

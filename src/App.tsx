@@ -6,7 +6,6 @@ import SplitType from 'split-type';
 import { useGSAP } from '@gsap/react';
 
 import { Loader } from './components/Loader';
-import { CustomCursor } from './components/CustomCursor';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
@@ -101,62 +100,6 @@ export const App: React.FC = () => {
         { opacity: 0, y: -10 },
         { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out', delay: 0.3 }
       );
-
-      /* Work Stacked Cards */
-      const pwCards = gsap.utils.toArray<HTMLElement>('.pw-card');
-      const mm = gsap.matchMedia();
-
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        pwCards.forEach((card, i) => {
-          const inner = card.querySelector<HTMLElement>('.pw-card-link');
-          const dimOverlay = card.querySelector<HTMLElement>('.pw-card-dim');
-          const nextCard = pwCards[i + 1];
-
-          if (inner) {
-            gsap.from(inner, {
-              y: 36,
-              opacity: 0,
-              duration: 0.85,
-              ease: 'power3.out',
-              scrollTrigger: {
-                trigger: card,
-                start: 'top 90%',
-                toggleActions: 'play none none none',
-              },
-            });
-          }
-
-          if (nextCard) {
-            const targetScale = 0.92 + i * 0.015;
-            const stickyTop = 88 + (i + 1) * 18;
-
-            gsap.to(card, {
-              scale: targetScale,
-              y: -10,
-              ease: 'none',
-              scrollTrigger: {
-                trigger: nextCard,
-                start: 'top 85%',
-                end: `top ${stickyTop}px`,
-                scrub: 0.6,
-              },
-            });
-
-            if (dimOverlay) {
-              gsap.to(dimOverlay, {
-                opacity: 0.55,
-                ease: 'none',
-                scrollTrigger: {
-                  trigger: nextCard,
-                  start: 'top 85%',
-                  end: `top ${stickyTop}px`,
-                  scrub: 0.6,
-                },
-              });
-            }
-          }
-        });
-      });
 
       /* About Text Reveal */
       const aboutTitle = document.querySelector('.about-title');
@@ -329,7 +272,6 @@ export const App: React.FC = () => {
   return (
     <div ref={containerRef}>
       <Loader onLoaded={() => setIsLoaded(true)} />
-      <CustomCursor />
       <Header onNavClick={handleSmoothScroll} />
       <main>
         <Hero onCtaClick={handleSmoothScroll} />
